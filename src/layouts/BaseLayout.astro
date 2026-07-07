@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "SINTROPIA | Diseñamos organizaciones inteligentes",
+  description =
+    "Consultoría especializada en Gobernanza de Datos, Inteligencia Artificial, Observatorios Inteligentes, Optimización de Procesos y Desarrollo de Plataformas.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>{title}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="author"
+      content="SINTROPIA"
+    />
+
+    <meta
+      name="keywords"
+      content="Gobernanza de Datos, Inteligencia Artificial, Data Governance, Observatorios, Power BI, Agro Inteligente, Optimización de Procesos, Transformación Digital"
+    />
+
+    <!-- Open Graph -->
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:title" content={title} />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:site_name"
+      content="SINTROPIA"
+    />
+
+    <meta
+      property="og:locale"
+      content="es_CO"
+    />
+
+    <!-- Twitter -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+  </head>
+
+  <body class="bg-slate-50 text-slate-900 antialiased">
+
+    <slot />
+
+  </body>
+
+</html>

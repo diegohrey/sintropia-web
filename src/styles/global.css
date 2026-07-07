@@ -1,1 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
 @import "tailwindcss";
+
+/* =======================================================
+   SINTROPIA DESIGN SYSTEM
+======================================================= */
+
+:root {
+
+    --primary:#0B3A82;
+    --primary-dark:#081B33;
+
+    --secondary:#00B894;
+
+    --accent:#3B82F6;
+
+    --gray-50:#F8FAFC;
+    --gray-100:#F1F5F9;
+    --gray-200:#E2E8F0;
+    --gray-300:#CBD5E1;
+
+    --gray-600:#475569;
+    --gray-700:#334155;
+    --gray-900:#0F172A;
+
+}
+
+html{
+
+    font-family:"Manrope",sans-serif;
+
+}
+
+body{
+
+    background:#F8FAFC;
+
+    color:#0F172A;
+
+}
+
+.container-custom{
+
+    max-width:1280px;
+
+    margin:auto;
+
+    padding-left:2rem;
+
+    padding-right:2rem;
+
+}
+
+.section{
+
+    padding-top:6rem;
+
+    padding-bottom:6rem;
+
+}
+
+.title-xl{
+
+    font-size:4rem;
+
+    line-height:1.1;
+
+    font-weight:800;
+
+}
+
+.title-lg{
+
+    font-size:3rem;
+
+    font-weight:700;
+
+}
+
+.title-md{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.subtitle{
+
+    font-size:1.25rem;
+
+    color:#475569;
+
+    line-height:1.8;
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:16px 32px;
+
+    border-radius:14px;
+
+    transition:.3s;
+
+    font-weight:700;
+
+}
+
+.btn-primary:hover{
+
+    background:#1355bd;
+
+}
+
+.btn-secondary{
+
+    border:1px solid var(--gray-300);
+
+    padding:16px 32px;
+
+    border-radius:14px;
+
+    transition:.3s;
+
+}
+
+.btn-secondary:hover{
+
+    background:white;
+
+}
