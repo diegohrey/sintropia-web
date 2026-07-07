@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[var(--primary)] hover:shadow-xl">
+
+  <h3 class="text-2xl font-bold text-slate-900">
+    {title}
+  </h3>
+
+  <p class="mt-4 leading-8 text-slate-600">
+    {description}
+  </p>
+
+  <a
+    href="/soluciones"
+    class="mt-8 inline-flex font-semibold text-[var(--primary)] transition group-hover:translate-x-2"
+  >
+    Conocer más →
+  </a>
+
+</div>

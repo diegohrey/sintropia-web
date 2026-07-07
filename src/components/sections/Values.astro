@@ -1,0 +1,63 @@
+---
+import Section from "../ui/Section.astro";
+import Container from "../ui/Container.astro";
+
+import ValueCard from "../cards/ValueCard.astro";
+
+import { values } from "../../data/values";
+---
+
+<Section id="filosofia">
+
+<Container>
+
+<div class="mx-auto max-w-3xl text-center">
+
+<span
+class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)]">
+
+Nuestra Filosofía
+
+</span>
+
+<h2 class="title-lg mt-5">
+
+Imaginación.
+Conocimiento.
+Evolución.
+
+</h2>
+
+<p class="subtitle mt-6">
+
+Creemos que las organizaciones evolucionan cuando las ideas, el conocimiento y la tecnología trabajan como un solo sistema.
+
+</p>
+
+</div>
+
+<div class="mt-20 grid gap-8 lg:grid-cols-3">
+
+{
+
+values.map((value)=>(
+
+<ValueCard
+
+title={value.title}
+
+subtitle={value.subtitle}
+
+description={value.description}
+
+/>
+
+))
+
+}
+
+</div>
+
+</Container>
+
+</Section>

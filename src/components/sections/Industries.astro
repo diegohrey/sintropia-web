@@ -1,0 +1,62 @@
+---
+import Section from "../ui/Section.astro";
+import Container from "../ui/Container.astro";
+
+import IndustryCard from "../cards/IndustryCard.astro";
+
+import {industries} from "../../data/industries";
+---
+
+<Section>
+
+<Container>
+
+<div class="max-w-3xl">
+
+<span
+class="uppercase tracking-[0.3em] font-semibold text-[var(--secondary)]">
+
+Sectores
+
+</span>
+
+<h2
+class="title-lg mt-5">
+
+Impulsamos la evolución de organizaciones en múltiples sectores.
+
+</h2>
+
+<p
+class="subtitle mt-6">
+
+Nuestro enfoque combina estrategia, datos e inteligencia artificial para generar impacto sostenible en empresas, gobiernos y territorios.
+
+</p>
+
+</div>
+
+<div
+class="mt-20 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+{
+
+industries.map((industry)=>(
+
+<IndustryCard
+
+title={industry.title}
+
+description={industry.description}
+
+/>
+
+))
+
+}
+
+</div>
+
+</Container>
+
+</Section>

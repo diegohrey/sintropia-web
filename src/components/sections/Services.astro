@@ -1,0 +1,64 @@
+---
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+
+import ServiceCard from "../cards/ServiceCard.astro";
+
+import { services } from "../../data/services";
+---
+
+<Section id="services">
+
+    <Container>
+
+        <div class="max-w-3xl">
+
+            <span
+                class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)]">
+
+                Capacidades
+
+            </span>
+
+            <h2 class="title-lg mt-4">
+
+                Diseñamos capacidades que impulsan
+                organizaciones inteligentes.
+
+            </h2>
+
+            <p class="subtitle mt-6">
+
+                Integramos estrategia, datos, inteligencia artificial
+                y desarrollo tecnológico para crear capacidades
+                sostenibles que permiten evolucionar a empresas,
+                gobiernos y territorios.
+
+            </p>
+
+        </div>
+
+        <div
+            class="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+            {
+
+                services.map((service)=>(
+
+                    <ServiceCard
+
+                        title={service.title}
+
+                        description={service.description}
+
+                    />
+
+                ))
+
+            }
+
+        </div>
+
+    </Container>
+
+</Section>

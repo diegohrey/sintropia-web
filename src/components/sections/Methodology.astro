@@ -1,0 +1,75 @@
+---
+import Section from "../ui/Section.astro";
+import Container from "../ui/Container.astro";
+
+import { methodology } from "../../data/methodology";
+---
+
+<Section class="bg-slate-900 text-white">
+
+<Container>
+
+<div class="max-w-3xl">
+
+<span
+class="font-semibold uppercase tracking-[0.3em] text-emerald-400">
+
+Método ICE®
+
+</span>
+
+<h2 class="title-lg mt-4 text-white">
+
+Una metodología para construir organizaciones inteligentes.
+
+</h2>
+
+<p class="mt-6 text-slate-300 leading-8">
+
+Nuestro enfoque integra imaginación, conocimiento y evolución en un proceso continuo que convierte los datos en capacidades estratégicas.
+
+</p>
+
+</div>
+
+<div class="mt-20 grid gap-6 lg:grid-cols-5">
+
+{
+
+methodology.map((item)=>(
+
+<div
+class="rounded-3xl border border-slate-700 bg-slate-800 p-8">
+
+<div
+class="text-5xl font-black text-emerald-400">
+
+{item.step}
+
+</div>
+
+<h3
+class="mt-6 text-2xl font-bold">
+
+{item.title}
+
+</h3>
+
+<p
+class="mt-4 leading-7 text-slate-300">
+
+{item.description}
+
+</p>
+
+</div>
+
+))
+
+}
+
+</div>
+
+</Container>
+
+</Section>

@@ -1,129 +1,48 @@
 ---
-
+import Button from "../ui/Button.astro";
+import AnimatedNetwork from "../graphics/AnimatedNetwork.astro";
 ---
 
 <section class="section overflow-hidden">
-
   <div class="container-custom">
-
     <div class="grid items-center gap-20 lg:grid-cols-2">
 
       <!-- Texto -->
-
       <div>
-
         <span
           class="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-[var(--primary)]">
-
           Inteligencia Artificial • Gobernanza • Analítica
-
         </span>
 
         <h1 class="title-xl mt-8">
-
           Diseñamos organizaciones
           <span class="text-[var(--primary)]">
             más inteligentes.
           </span>
-
         </h1>
 
         <p class="subtitle mt-8">
-
           Ayudamos a gobiernos, empresas y organizaciones
           a transformar datos en decisiones mediante
           Inteligencia Artificial, Gobernanza de Datos,
           Observatorios Inteligentes y Optimización de Procesos.
-
         </p>
 
         <div class="mt-12 flex flex-wrap gap-4">
-
-          <a
-            href="/contacto"
-            class="btn-primary">
-
+          <Button href="/contacto">
             Agenda una reunión
-
-          </a>
-
-          <a
-            href="/soluciones"
-            class="btn-secondary">
-
+          </Button>
+          <Button href="/soluciones" variant="secondary">
             Explorar soluciones
-
-          </a>
-
+          </Button>
         </div>
-
       </div>
 
-      <!-- Visual -->
-
+      <!-- Visual - Reemplazado por AnimatedNetwork -->
       <div class="relative">
-
-        <div
-          class="absolute -left-12 -top-12 h-64 w-64 rounded-full bg-blue-200/30 blur-3xl">
-        </div>
-
-        <div
-          class="absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-emerald-300/30 blur-3xl">
-        </div>
-
-        <div
-          class="relative rounded-3xl border border-slate-200 bg-white p-10 shadow-2xl">
-
-          <div class="grid grid-cols-2 gap-5">
-
-            <div class="rounded-2xl bg-slate-50 p-6">
-
-              <div class="text-3xl">🧠</div>
-
-              <h3 class="mt-4 font-bold">
-                Inteligencia Artificial
-              </h3>
-
-            </div>
-
-            <div class="rounded-2xl bg-slate-50 p-6">
-
-              <div class="text-3xl">📊</div>
-
-              <h3 class="mt-4 font-bold">
-                Data Governance
-              </h3>
-
-            </div>
-
-            <div class="rounded-2xl bg-slate-50 p-6">
-
-              <div class="text-3xl">🌎</div>
-
-              <h3 class="mt-4 font-bold">
-                Observatorios
-              </h3>
-
-            </div>
-
-            <div class="rounded-2xl bg-slate-50 p-6">
-
-              <div class="text-3xl">⚙️</div>
-
-              <h3 class="mt-4 font-bold">
-                Optimización
-              </h3>
-
-            </div>
-
-          </div>
-
-        </div>
-
+        <AnimatedNetwork />
       </div>
 
     </div>
-
   </div>
-
 </section>

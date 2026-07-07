@@ -1,0 +1,32 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "outline";
+  target?: string;
+}
+
+const {
+  href = "#",
+  variant = "primary",
+  target = "_self",
+} = Astro.props;
+
+const styles = {
+  primary:
+    "btn-primary inline-flex items-center justify-center",
+
+  secondary:
+    "btn-secondary inline-flex items-center justify-center",
+
+  outline:
+    "inline-flex items-center justify-center rounded-xl border border-slate-300 px-6 py-4 font-semibold transition hover:bg-white",
+};
+---
+
+<a
+  href={href}
+  target={target}
+  class={styles[variant]}
+>
+  <slot />
+</a>

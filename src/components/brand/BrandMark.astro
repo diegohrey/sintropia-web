@@ -1,0 +1,60 @@
+---
+
+const size = Astro.props.size ?? 72;
+
+---
+
+<svg
+width={size}
+height={size}
+viewBox="0 0 120 120"
+fill="none"
+xmlns="http://www.w3.org/2000/svg">
+
+<!-- conexiones -->
+
+<line x1="60" y1="25" x2="35" y2="55"
+stroke="#0B3A82"
+stroke-width="2"/>
+
+<line x1="60" y1="25" x2="85" y2="55"
+stroke="#0B3A82"
+stroke-width="2"/>
+
+<line x1="35" y1="55" x2="60" y2="90"
+stroke="#0B3A82"
+stroke-width="2"/>
+
+<line x1="85" y1="55" x2="60" y2="90"
+stroke="#0B3A82"
+stroke-width="2"/>
+
+<!-- nodos -->
+
+<circle cx="60" cy="25" r="6" fill="#00B894"/>
+
+<circle cx="35" cy="55" r="6" fill="#3B82F6"/>
+
+<circle cx="85" cy="55" r="6" fill="#3B82F6"/>
+
+<circle
+cx="60"
+cy="90"
+r="8"
+fill="#0B3A82"/>
+
+<!-- núcleo -->
+
+<circle
+cx="60"
+cy="60"
+r="12"
+fill="#0B3A82"/>
+
+<circle
+cx="60"
+cy="60"
+r="5"
+fill="#00B894"/>
+
+</svg>
