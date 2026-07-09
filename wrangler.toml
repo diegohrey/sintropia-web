@@ -1,0 +1,7 @@
+name = "sintropia-web"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Sirve los assets estáticos generados por Astro
+[assets]
+directory = "dist"
