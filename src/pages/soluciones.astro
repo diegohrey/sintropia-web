@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import Section from "../components/ui/Section.astro";
+import CTA from "../components/sections/CTA.astro";
+
+const capacidades = [
+  {
+    title: "Gobernanza de Datos",
+    description:
+      "Diseñamos arquitecturas de datos con calidad, linaje, catálogos, metadatos y modelos semánticos que garantizan información confiable en toda la organización.",
+    items: ["Arquitectura de datos", "Calidad y linaje", "Catálogos y metadatos", "Interoperabilidad", "Gobierno corporativo"],
+  },
+  {
+    title: "Inteligencia Artificial",
+    description:
+      "Desarrollamos soluciones de IA aplicadas a procesos reales: automatización inteligente, modelos predictivos, NLP, visión por computador y agentes autónomos.",
+    items: ["IA Generativa", "Agentes inteligentes", "Modelos predictivos", "Machine Learning", "LLM y RAG"],
+  },
+  {
+    title: "Observatorios Inteligentes",
+    description:
+      "Implementamos observatorios regionales y sectoriales con indicadores estratégicos, dashboards ejecutivos y sistemas para la toma de decisiones basada en evidencia.",
+    items: ["Observatorios regionales", "Indicadores estratégicos", "Dashboards ejecutivos", "Business Intelligence", "Ciencia de datos"],
+  },
+  {
+    title: "Estrategia Organizacional",
+    description:
+      "Alineamos tecnología y estrategia mediante arquitecturas empresariales, diseño de modelos de negocio y definición de capacidades organizacionales.",
+    items: ["Arquitectura empresarial", "Modelos de negocio", "OKR y Roadmap", "Transformación digital", "Change management"],
+  },
+  {
+    title: "Desarrollo de Plataformas",
+    description:
+      "Construimos plataformas robustas con Python, Django, FastAPI, PostgreSQL, React y Astro sobre infraestructura en AWS, Google Cloud y Cloudflare.",
+    items: ["APIs y microservicios", "Aplicaciones web", "Automatización documental", "Integraciones", "Infraestructura cloud"],
+  },
+  {
+    title: "Agro Inteligente",
+    description:
+      "Aplicamos IA, analítica geoespacial, sensores y modelos predictivos a la optimización de cultivos, producción agrícola y decisiones del sector agropecuario.",
+    items: ["Agricultura de precisión", "Sensores y IoT", "Analítica geoespacial", "Modelos de cultivo", "Optimización de producción"],
+  },
+];
+---
+
+<BaseLayout
+  title="Capacidades | SINTROPIA"
+  description="Gobernanza de Datos, Inteligencia Artificial, Observatorios, Estrategia y Desarrollo de Plataformas para organizaciones que buscan evolucionar."
+>
+  <Navbar />
+
+  <main>
+
+    <!-- Hero -->
+    <Section class="bg-slate-900 text-white">
+      <Container>
+        <div class="max-w-3xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+            Arquitecturas para la evolución
+          </span>
+          <h1 class="title-xl mt-6 text-white">
+            Capacidades que impulsan organizaciones inteligentes.
+          </h1>
+          <p class="subtitle mt-8 text-slate-300">
+            No vendemos software. Diseñamos capacidades organizacionales integrando
+            estrategia, datos, inteligencia artificial y tecnología en soluciones
+            que generan valor real y sostenible.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Capacidades -->
+    <Section>
+      <Container>
+        <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {capacidades.map((cap) => (
+            <div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)] hover:shadow-xl">
+              <h2 class="text-2xl font-bold text-slate-900">{cap.title}</h2>
+              <p class="mt-4 leading-7 text-slate-600">{cap.description}</p>
+              <ul class="mt-6 space-y-2">
+                {cap.items.map((item) => (
+                  <li class="flex items-center gap-2 text-sm text-slate-600">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--secondary)]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Método ICE -->
+    <Section class="bg-slate-50">
+      <Container>
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)] text-sm">
+            Método ICE®
+          </span>
+          <h2 class="title-lg mt-4">Cómo trabajamos.</h2>
+          <p class="subtitle mt-6">
+            Nuestro método integra Imaginación, Conocimiento y Evolución en un proceso continuo
+            que convierte los datos en capacidades estratégicas sostenibles.
+          </p>
+          <a
+            href="/#metodologia"
+            class="mt-8 inline-flex items-center gap-2 font-semibold text-[var(--primary)] transition hover:gap-3"
+          >
+            Ver metodología completa →
+          </a>
+        </div>
+      </Container>
+    </Section>
+
+    <CTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

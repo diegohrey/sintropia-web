@@ -1,0 +1,304 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import Section from "../components/ui/Section.astro";
+import { company } from "../config/company";
+---
+
+<BaseLayout
+  title="Contacto | SINTROPIA"
+  description="Hablemos sobre cómo podemos ayudar a su organización a evolucionar mediante datos e inteligencia artificial."
+>
+  <Navbar />
+
+  <main>
+
+    <!-- Hero -->
+    <Section class="bg-slate-900 text-white">
+      <Container>
+        <div class="max-w-3xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+            Contacto
+          </span>
+          <h1 class="title-xl mt-6 text-white">
+            Hablemos.
+          </h1>
+          <p class="subtitle mt-8 text-slate-300">
+            Cuéntenos sobre su organización y sus desafíos. Exploraremos juntos
+            cómo construir capacidades que generen impacto real.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Contacto grid -->
+    <Section>
+      <Container>
+        <div class="grid gap-16 lg:grid-cols-2">
+
+          <!-- Info -->
+          <div>
+            <h2 class="title-md text-slate-900">Información de contacto</h2>
+            <p class="subtitle mt-4">
+              Estamos disponibles para conversar sobre proyectos de consultoría,
+              desarrollo de plataformas y alianzas estratégicas.
+            </p>
+
+            <div class="mt-10 space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Email</p>
+                  <a href={`mailto:${company.email}`} class="mt-1 font-semibold text-slate-900 transition hover:text-[var(--primary)]">
+                    {company.email}
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Teléfono</p>
+                  <a href={`tel:${company.phone}`} class="mt-1 font-semibold text-slate-900 transition hover:text-[var(--primary)]">
+                    {company.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Ubicación</p>
+                  <p class="mt-1 font-semibold text-slate-900">
+                    {company.city}, {company.country}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust -->
+            <div class="mt-12 rounded-2xl bg-slate-50 p-6">
+              <p class="text-sm font-semibold text-slate-700">¿Cómo funciona?</p>
+              <ol class="mt-4 space-y-3">
+                {[
+                  "Nos cuentas sobre tu organización y desafíos",
+                  "Agendamos una reunión de diagnóstico sin costo",
+                  "Presentamos una propuesta de valor en 5 días",
+                  "Iniciamos el proyecto con resultados desde el primer sprint",
+                ].map((step, i) => (
+                  <li class="flex items-start gap-3 text-sm text-slate-600">
+                    <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-10">
+            <h2 class="text-2xl font-bold text-slate-900">Envíanos un mensaje</h2>
+            <p class="mt-2 text-slate-600">Respondemos en menos de 24 horas hábiles.</p>
+
+            <!-- Estado: éxito -->
+            <div
+              id="form-success"
+              class="hidden mt-8 rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center"
+            >
+              <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">¡Mensaje enviado!</h3>
+              <p class="mt-2 text-slate-600">
+                Te hemos enviado una confirmación a tu correo. Nos pondremos en contacto contigo en menos de 24 horas.
+              </p>
+            </div>
+
+            <!-- Estado: error -->
+            <div
+              id="form-error"
+              class="hidden mt-8 rounded-2xl bg-red-50 border border-red-200 p-4"
+            >
+              <p id="form-error-msg" class="text-sm font-semibold text-red-700"></p>
+            </div>
+
+            <!-- Formulario -->
+            <form id="contact-form" class="mt-8 space-y-6" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="nombre" class="block text-sm font-semibold text-slate-700 mb-2">
+                    Nombre <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Tu nombre"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="organizacion" class="block text-sm font-semibold text-slate-700 mb-2">
+                    Organización
+                  </label>
+                  <input
+                    type="text"
+                    id="organizacion"
+                    name="organizacion"
+                    placeholder="Tu empresa o entidad"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
+                  Correo electrónico <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="correo@empresa.com"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="interes" class="block text-sm font-semibold text-slate-700 mb-2">
+                  ¿Qué te interesa?
+                </label>
+                <select
+                  id="interes"
+                  name="interes"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10 bg-white"
+                >
+                  <option value="">Selecciona una opción</option>
+                  <option>Gobernanza de Datos</option>
+                  <option>Inteligencia Artificial</option>
+                  <option>Observatorio Inteligente</option>
+                  <option>Estrategia Organizacional</option>
+                  <option>Desarrollo de Plataformas</option>
+                  <option>Agro Inteligente</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-sm font-semibold text-slate-700 mb-2">
+                  Mensaje <span class="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows={5}
+                  placeholder="Cuéntanos sobre tu organización y los desafíos que quieres resolver..."
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10 resize-none"
+                  required
+                />
+              </div>
+
+              <button
+                id="submit-btn"
+                type="submit"
+                class="w-full rounded-xl bg-[var(--primary)] px-6 py-4 font-bold text-white transition hover:bg-[#1355bd] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                <span id="submit-label">Enviar mensaje</span>
+                <svg
+                  id="submit-spinner"
+                  class="hidden h-5 w-5 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+      </Container>
+    </Section>
+
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const label = document.getElementById('submit-label') as HTMLSpanElement;
+  const spinner = document.getElementById('submit-spinner') as SVGElement;
+  const successBox = document.getElementById('form-success') as HTMLDivElement;
+  const errorBox = document.getElementById('form-error') as HTMLDivElement;
+  const errorMsg = document.getElementById('form-error-msg') as HTMLParagraphElement;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Ocultar mensajes previos
+    errorBox.classList.add('hidden');
+
+    // Estado loading
+    btn.disabled = true;
+    label.textContent = 'Enviando...';
+    spinner.classList.remove('hidden');
+
+    try {
+      const formData = new FormData(form);
+
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const json = await res.json();
+
+      if (!res.ok || json.error) {
+        errorMsg.textContent = json.error ?? 'Ocurrió un error. Por favor intenta de nuevo.';
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        // Éxito: ocultar formulario y mostrar mensaje de éxito
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch {
+      errorMsg.textContent = 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.';
+      errorBox.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      label.textContent = 'Enviar mensaje';
+      spinner.classList.add('hidden');
+    }
+  });
+</script>

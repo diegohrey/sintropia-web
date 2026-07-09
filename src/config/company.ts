@@ -15,7 +15,7 @@ export const company = {
 
   email: "sintropia@sintropia.uno",
 
-  phone: "+57 300 144 3356",
+  phone: "+57 322 814 5293",
 
   city: "Bucaramanga",
 

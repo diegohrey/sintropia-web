@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import Section from "../components/ui/Section.astro";
+import CTA from "../components/sections/CTA.astro";
+
+const articulos = [
+  {
+    categoria: "Gobernanza de Datos",
+    titulo: "Por qué el gobierno del dato es la base de toda transformación digital",
+    descripcion: "Las organizaciones que no gobiernan sus datos no pueden confiar en su IA. Exploramos por qué la gobernanza es la infraestructura invisible de la inteligencia organizacional.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+  {
+    categoria: "Inteligencia Artificial",
+    titulo: "Del dato al agente: cómo los LLMs están cambiando la toma de decisiones",
+    descripcion: "Los modelos de lenguaje no son solo herramientas de texto. Son nuevas capas de inteligencia organizacional. Analizamos su impacto en gobiernos y empresas latinoamericanas.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+  {
+    categoria: "Observatorios",
+    titulo: "Observatorios inteligentes: más allá del dashboard",
+    descripcion: "Un observatorio moderno no es un reporte ejecutivo. Es un sistema vivo que conecta datos, analítica e inteligencia artificial para anticipar decisiones.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+  {
+    categoria: "Método ICE®",
+    titulo: "ICE: una metodología para diseñar organizaciones que evolucionan",
+    descripcion: "Imaginación, Conocimiento y Evolución como principios de diseño organizacional. Así construimos capacidades que no dependen de un solo proyecto.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+  {
+    categoria: "Agro Inteligente",
+    titulo: "Agricultura de precisión en Latinoamérica: el dato que falta en el campo",
+    descripcion: "El sector agropecuario latinoamericano tiene un reto enorme: llevar la inteligencia de datos a donde más se necesita. Exploramos cómo la IA puede transformar el agro.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+  {
+    categoria: "Estrategia",
+    titulo: "Las organizaciones que evolucionan no son las más grandes, son las más inteligentes",
+    descripcion: "La ventaja competitiva del siglo XXI no está en el tamaño sino en la capacidad de aprender y adaptarse usando datos e inteligencia artificial.",
+    fecha: "Próximamente",
+    slug: "#",
+  },
+];
+---
+
+<BaseLayout
+  title="Insights | SINTROPIA"
+  description="Artículos, investigación y pensamiento estratégico sobre Datos, Inteligencia Artificial, Observatorios y Evolución Organizacional."
+>
+  <Navbar />
+
+  <main>
+
+    <!-- Hero -->
+    <Section class="bg-slate-900 text-white">
+      <Container>
+        <div class="max-w-3xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+            Insights
+          </span>
+          <h1 class="title-xl mt-6 text-white">
+            Ideas que impulsan la evolución.
+          </h1>
+          <p class="subtitle mt-8 text-slate-300">
+            Investigación, análisis y pensamiento estratégico sobre datos, inteligencia artificial
+            y las organizaciones del futuro.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Artículos -->
+    <Section>
+      <Container>
+        <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {articulos.map((art) => (
+            <a
+              href={art.slug}
+              class="group flex flex-col rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)] hover:shadow-xl"
+            >
+              <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                {art.categoria}
+              </span>
+              <h2 class="mt-4 text-xl font-bold leading-7 text-slate-900 group-hover:text-[var(--primary)] transition">
+                {art.titulo}
+              </h2>
+              <p class="mt-4 flex-1 leading-7 text-slate-600 text-sm">
+                {art.descripcion}
+              </p>
+              <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <span class="text-xs text-slate-400">{art.fecha}</span>
+                <span class="text-sm font-semibold text-[var(--primary)] transition group-hover:translate-x-1">
+                  Leer →
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Newsletter -->
+    <Section class="bg-slate-50">
+      <Container>
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)] text-sm">
+            Newsletter
+          </span>
+          <h2 class="title-lg mt-4">Próximamente.</h2>
+          <p class="subtitle mt-6">
+            Estamos preparando contenido de alto valor sobre datos, inteligencia artificial
+            y evolución organizacional. Déjanos tu correo y te avisamos cuando publiquemos.
+          </p>
+          <a
+            href="/contacto"
+            class="mt-8 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-8 py-4 font-bold text-white transition hover:opacity-90"
+          >
+            Mantenerme informado
+          </a>
+        </div>
+      </Container>
+    </Section>
+
+    <CTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

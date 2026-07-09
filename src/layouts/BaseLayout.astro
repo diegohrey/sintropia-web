@@ -1,95 +1,85 @@
 ---
 import "../styles/global.css";
+import { company } from "../config/company";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  canonical?: string;
 }
 
 const {
   title = "SINTROPIA | Diseñamos organizaciones inteligentes",
-  description =
-    "Consultoría especializada en Gobernanza de Datos, Inteligencia Artificial, Observatorios Inteligentes, Optimización de Procesos y Desarrollo de Plataformas.",
+  description = "Consultoría especializada en Gobernanza de Datos, Inteligencia Artificial, Observatorios Inteligentes, Optimización de Procesos y Desarrollo de Plataformas.",
+  ogImage = "/og-image.png",
+  canonical = Astro.url.href,
 } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  legalName: company.legalName,
+  url: company.url,
+  email: company.email,
+  telephone: company.phone,
+  foundingDate: String(company.founded),
+  description: company.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: company.city,
+    addressCountry: "CO",
+  },
+  sameAs: [],
+  knowsAbout: [
+    "Gobernanza de Datos",
+    "Inteligencia Artificial",
+    "Observatorios Inteligentes",
+    "Arquitectura Empresarial",
+    "Transformación Digital",
+    "Agro Inteligente",
+  ],
+};
 ---
 
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
+    <!-- Primary Meta -->
     <title>{title}</title>
-
-    <meta
-      name="description"
-      content={description}
-    />
-
-    <meta
-      name="author"
-      content="SINTROPIA"
-    />
-
-    <meta
-      name="keywords"
-      content="Gobernanza de Datos, Inteligencia Artificial, Data Governance, Observatorios, Power BI, Agro Inteligente, Optimización de Procesos, Transformación Digital"
-    />
+    <meta name="description" content={description} />
+    <meta name="author" content={company.name} />
+    <meta name="keywords" content="Gobernanza de Datos, Inteligencia Artificial, Data Governance, Observatorios, Power BI, Agro Inteligente, Optimización de Procesos, Transformación Digital" />
+    <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->
-
     <meta property="og:type" content="website" />
-
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${company.url}${ogImage}`} />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="es_CO" />
 
-    <meta
-      property="og:description"
-      content={description}
-    />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${company.url}${ogImage}`} />
 
-    <meta
-      property="og:site_name"
-      content="SINTROPIA"
-    />
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta
-      property="og:locale"
-      content="es_CO"
-    />
-
-    <!-- Twitter -->
-
-    <meta
-      name="twitter:card"
-      content="summary_large_image"
-    />
-
-    <meta
-      name="twitter:title"
-      content={title}
-    />
-
-    <meta
-      name="twitter:description"
-      content={description}
-    />
-
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon.svg"
-    />
-
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
 
   <body class="bg-slate-50 text-slate-900 antialiased">
-
     <slot />
-
   </body>
-
 </html>

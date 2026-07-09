@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import Section from "../components/ui/Section.astro";
+import CTA from "../components/sections/CTA.astro";
+import { industries } from "../data/industries";
+
+const sectoresExtendidos = [
+  {
+    title: "Gobierno Inteligente",
+    description: "Transformación digital de entidades públicas con observatorios territoriales, gobierno del dato, analítica para la toma de decisiones y sistemas de información ciudadana.",
+    capacidades: ["Observatorios regionales", "Datos abiertos", "Planeación territorial", "Indicadores de gestión", "Interoperabilidad institucional"],
+  },
+  {
+    title: "Agro Inteligente",
+    description: "Aplicamos IA y analítica geoespacial para optimizar cultivos, mejorar la toma de decisiones agrícolas y conectar el sector agropecuario con la economía del dato.",
+    capacidades: ["Agricultura de precisión", "Sensores y monitoreo", "Modelos de rendimiento", "Cadenas de valor", "Clima y sostenibilidad"],
+  },
+  {
+    title: "Industria",
+    description: "Optimización de procesos productivos, mantenimiento predictivo, analítica operacional y automatización para empresas industriales que buscan mayor eficiencia.",
+    capacidades: ["Mantenimiento predictivo", "Optimización de procesos", "Analítica de producción", "Automatización industrial", "Gemelos digitales"],
+  },
+  {
+    title: "Salud",
+    description: "Observatorios epidemiológicos, analítica clínica, interoperabilidad de sistemas de salud y modelos predictivos para instituciones hospitalarias y entidades de salud pública.",
+    capacidades: ["Observatorios epidemiológicos", "Analítica clínica", "Interoperabilidad HL7/FHIR", "Modelos predictivos", "Gestión hospitalaria"],
+  },
+  {
+    title: "Educación",
+    description: "Inteligencia institucional, analítica académica, plataformas educativas y observatorios de ciencia, tecnología e innovación para universidades y ministerios.",
+    capacidades: ["Analítica académica", "Observatorios CTI", "Plataformas educativas", "IA educativa", "Gestión del conocimiento"],
+  },
+  {
+    title: "Energía y Medio Ambiente",
+    description: "Analítica operacional, sostenibilidad, monitoreo ambiental y eficiencia energética para empresas de servicios públicos y entidades ambientales.",
+    capacidades: ["Eficiencia energética", "Monitoreo ambiental", "Sostenibilidad", "Analítica geoespacial", "Reportes ESG"],
+  },
+];
+---
+
+<BaseLayout
+  title="Sectores | SINTROPIA"
+  description="Impulsamos la evolución de organizaciones en gobierno, agro, industria, salud, educación y energía mediante datos e inteligencia artificial."
+>
+  <Navbar />
+
+  <main>
+
+    <!-- Hero -->
+    <Section class="bg-slate-900 text-white">
+      <Container>
+        <div class="max-w-3xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+            Sectores
+          </span>
+          <h1 class="title-xl mt-6 text-white">
+            Impulsamos la evolución en múltiples sectores.
+          </h1>
+          <p class="subtitle mt-8 text-slate-300">
+            Combinamos estrategia, datos e inteligencia artificial para generar impacto
+            sostenible en empresas, gobiernos y territorios.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Sectores -->
+    <Section>
+      <Container>
+        <div class="grid gap-8 md:grid-cols-2">
+          {sectoresExtendidos.map((sector) => (
+            <div class="rounded-3xl border border-slate-200 bg-white p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <h2 class="text-2xl font-bold text-slate-900">{sector.title}</h2>
+              <p class="mt-4 leading-7 text-slate-600">{sector.description}</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                {sector.capacidades.map((cap) => (
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {cap}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <CTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

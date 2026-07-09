@@ -1,26 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
 import Hero from "../components/sections/Hero.astro";
 import Values from "../components/sections/Values.astro";
 import Methodology from "../components/sections/Methodology.astro";
 import Services from "../components/sections/Services.astro";
 import Industries from "../components/sections/Industries.astro";
+import Impact from "../components/sections/Impact.astro";
+import CTA from "../components/sections/CTA.astro";
 ---
 
-<BaseLayout
-title="SINTROPIA | Imaginación · Conocimiento · Evolución">
+<BaseLayout title="SINTROPIA | Diseñamos organizaciones inteligentes">
 
-<Navbar />
+  <Navbar />
 
-<Hero />
+  <main>
+    <Hero />
+    <Values />
+    <Impact />
+    <Services />
+    <Methodology />
+    <Industries />
+    <CTA />
+  </main>
 
-<Values />
-
-<Methodology />
-
-<Services />
-
-<Industries />
+  <Footer />
 
 </BaseLayout>

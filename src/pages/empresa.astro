@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../layouts/Navbar.astro";
+import Footer from "../layouts/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import Section from "../components/ui/Section.astro";
+import CTA from "../components/sections/CTA.astro";
+import { company } from "../config/company";
+---
+
+<BaseLayout
+  title="Empresa | SINTROPIA"
+  description="Conoce quiénes somos, nuestra misión, visión y el equipo detrás de SINTROPIA."
+>
+  <Navbar />
+
+  <main>
+
+    <!-- Hero -->
+    <Section class="bg-slate-900 text-white">
+      <Container>
+        <div class="max-w-3xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+            Quiénes somos
+          </span>
+          <h1 class="title-xl mt-6 text-white">
+            Diseñamos organizaciones
+            <span class="text-[var(--secondary)]"> más inteligentes.</span>
+          </h1>
+          <p class="subtitle mt-8 text-slate-300">
+            {company.purpose}
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Misión y Visión -->
+    <Section>
+      <Container>
+        <div class="grid gap-12 lg:grid-cols-2">
+
+          <div class="rounded-3xl border border-slate-200 bg-white p-10">
+            <span class="font-semibold uppercase tracking-[0.2em] text-[var(--secondary)] text-sm">
+              Misión
+            </span>
+            <h2 class="title-md mt-4 text-slate-900">
+              Transformar datos en decisiones.
+            </h2>
+            <p class="subtitle mt-4">
+              Ayudamos a organizaciones públicas y privadas a construir capacidades
+              estratégicas basadas en datos, inteligencia artificial y arquitecturas
+              organizacionales que generan valor real y sostenible.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[var(--primary)] p-10 text-white">
+            <span class="font-semibold uppercase tracking-[0.2em] text-emerald-300 text-sm">
+              Visión
+            </span>
+            <h2 class="title-md mt-4 text-white">
+              Firma latinoamericana de referencia.
+            </h2>
+            <p class="mt-4 leading-8 text-blue-100 text-lg">
+              Ser la firma latinoamericana referente en Arquitecturas para la
+              Evolución Organizacional, reconocida por transformar la manera en que
+              los gobiernos, empresas y territorios usan la inteligencia.
+            </p>
+          </div>
+
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Valores -->
+    <Section class="bg-slate-50">
+      <Container>
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)] text-sm">
+            Valores
+          </span>
+          <h2 class="title-lg mt-4">Imaginación. Conocimiento. Evolución.</h2>
+          <p class="subtitle mt-6">
+            Tres principios que guían cada proyecto, cada decisión y cada relación con nuestros clientes.
+          </p>
+        </div>
+        <div class="mt-16 grid gap-8 lg:grid-cols-3">
+          {[
+            {
+              title: "Imaginación",
+              description: "Visualizamos futuros posibles antes de construirlos. Diseñamos soluciones desde la estrategia, no desde la tecnología.",
+            },
+            {
+              title: "Conocimiento",
+              description: "Convertimos datos, experiencia e información en inteligencia accionable para apoyar decisiones estratégicas.",
+            },
+            {
+              title: "Evolución",
+              description: "Construimos capacidades sostenibles que permiten a las organizaciones adaptarse y crecer continuamente.",
+            },
+          ].map((v) => (
+            <div class="rounded-3xl border border-slate-200 bg-white p-10">
+              <h3 class="text-2xl font-bold text-[var(--primary)]">{v.title}</h3>
+              <p class="mt-4 leading-7 text-slate-600">{v.description}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
+
+    <!-- Fundación -->
+    <Section>
+      <Container>
+        <div class="max-w-2xl">
+          <span class="font-semibold uppercase tracking-[0.3em] text-[var(--secondary)] text-sm">
+            Historia
+          </span>
+          <h2 class="title-lg mt-4">Fundada en {company.founded}.</h2>
+          <p class="subtitle mt-6">
+            {company.description}
+          </p>
+          <p class="subtitle mt-4">
+            Con sede en {company.city}, {company.country}, trabajamos con organizaciones
+            en toda Latinoamérica que buscan evolucionar mediante datos e inteligencia artificial.
+          </p>
+        </div>
+      </Container>
+    </Section>
+
+    <CTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

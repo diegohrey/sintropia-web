@@ -1,0 +1,75 @@
+---
+import Container from "../ui/Container.astro";
+import Section from "../ui/Section.astro";
+---
+
+<Section class="bg-slate-50">
+  <Container>
+
+    <div class="relative overflow-hidden rounded-3xl bg-[var(--primary-dark)] px-8 py-20 text-center md:px-16">
+
+      <!-- Decorative background glow -->
+      <div
+        class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[var(--secondary)]/10 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div class="relative">
+        <span class="font-semibold uppercase tracking-[0.3em] text-emerald-400 text-sm">
+          Trabajemos juntos
+        </span>
+
+        <h2 class="title-lg mx-auto mt-6 max-w-3xl text-white">
+          ¿Listo para diseñar una organización más inteligente?
+        </h2>
+
+        <p class="subtitle mx-auto mt-6 max-w-2xl text-slate-300">
+          Conversemos sobre los desafíos de su organización y exploremos
+          cómo podemos construir capacidades que generen impacto real y sostenible.
+        </p>
+
+        <div class="mt-12 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contacto"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--secondary)] px-8 py-4 font-bold text-white transition hover:opacity-90"
+          >
+            Agendar reunión
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a
+            href="/soluciones"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-8 py-4 font-bold text-white transition hover:border-slate-400"
+          >
+            Ver capacidades
+          </a>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-8 border-t border-slate-700 pt-10">
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Consulta inicial sin costo
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Propuesta en 5 días hábiles
+          </div>
+          <div class="flex items-center gap-2 text-slate-400 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Enfoque en resultados medibles
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </Container>
+</Section>
